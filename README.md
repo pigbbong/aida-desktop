@@ -7,15 +7,18 @@
 
 ## 설치
 
-64비트 Windows 10/11이 필요합니다. PowerShell에 붙여 넣으세요.
+지금은 설치 파일을 배포하지 않습니다. 소스에서 설치 파일을 만들어 설치합니다.
+
+64비트 Windows 10/11, Node.js 22, Rust stable(MSVC), Visual Studio Build Tools(C++), Python 3.10 이상이 필요합니다. PowerShell에 붙여 넣으세요.
 
 ```powershell
-curl.exe -fL -o "$env:TEMP\AIDA-setup.exe" https://github.com/pigbbong/aida-desktop/releases/latest/download/AIDA-setup.exe
-& "$env:TEMP\AIDA-setup.exe"
+git clone https://github.com/pigbbong/aida-desktop.git
+cd aida-desktop
+npm.cmd ci
+npm.cmd run tauri:release:bundle
 ```
 
-[Releases](https://github.com/pigbbong/aida-desktop/releases/latest)에서 직접 내려받아도 됩니다.
-코드 서명을 하지 않은 파일이라 "Windows의 PC 보호" 창이 뜰 수 있습니다. **추가 정보 → 실행**을 누르면 설치됩니다.
+`src-tauri\target\release\bundle\nsis\`에 만들어진 설치 파일을 실행하면 됩니다.
 
 ## 시작하기
 
@@ -74,23 +77,7 @@ flowchart LR
 
 - 질문의 뜻은 AI가 읽으므로 틀릴 수 있습니다. 중요한 숫자는 계산 기준과 쿼리를 확인하세요.
 - 조직에서만 쓰는 용어나 코드 값은 메타데이터에 뜻을 적어야 제대로 읽습니다.
-- 자동 업데이트는 없습니다. 새 버전은 위의 설치 명령을 다시 실행합니다.
-
-<details>
-<summary><b>소스에서 빌드하기</b></summary>
-
-Node.js 22, Rust stable(MSVC), Visual Studio Build Tools(C++), Python 3.10 이상이 필요합니다.
-
-```powershell
-git clone https://github.com/pigbbong/aida-desktop.git
-cd aida-desktop
-npm.cmd ci
-npm.cmd run tauri:release:bundle
-```
-
-설치 파일은 `src-tauri\target\release\bundle\nsis\`에 만들어집니다.
-
-</details>
+- 자동 업데이트는 없습니다. 새 버전은 소스를 다시 받아 빌드합니다.
 
 ---
 
