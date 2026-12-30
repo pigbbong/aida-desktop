@@ -1,0 +1,17 @@
+node_modules/
+dist/
+src-tauri/target/
+src-tauri/target-test/
+src-tauri/gen/
+tests/runtime/
+tests/artifacts/
+__pycache__/
+*.py[cod]
+*.sqlite3
+*.db
+examples/aida_sqlite_demo.sqlite
+.env
+.venv-sidecar/
+.sidecar-build/
+src-tauri/binaries/*.exe
+src-tauri/sidecar/

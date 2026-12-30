@@ -1,0 +1,35 @@
+{
+  "name": "aida-desktop-workspace",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "check": "tsc --noEmit",
+    "tauri": "tauri",
+    "sidecar:build": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\\scripts\\build-sidecar.ps1",
+    "tauri:build": "npm run tauri:release:bundle",
+    "tauri:release:exe": "npm run sidecar:build && tauri build --no-bundle",
+    "tauri:release:bundle": "npm run sidecar:build && tauri build"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2.6.0",
+    "echarts": "6.1.0",
+    "lucide-react": "1.49.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "sql-formatter": "15.9.0"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.6.2",
+    "@testing-library/react": "^16.1.0",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^6.0.5",
+    "jsdom": "^25.0.1",
+    "typescript": "^5.6.3",
+    "vite": "^8.2.1",
+    "vitest": "^4.1.10"
+  }
+}
